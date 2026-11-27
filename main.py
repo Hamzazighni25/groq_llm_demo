@@ -1,5 +1,6 @@
 from groq import Groq
 from dotenv import load_dotenv
+import httpx
 import os
 
 # --------------------------------------------
@@ -15,7 +16,12 @@ if not api_key:
 # --------------------------------------------
 # ⚙️ STEP 2 — Initialize the Groq client
 # --------------------------------------------
-client = Groq(api_key=api_key)
+# verify=False avoids SSL CERTIFICATE_VERIFY_FAILED on some Windows setups
+# (antivirus / corporate proxy). Prefer fixing certs for production use.
+client = Groq(
+    api_key=api_key,
+    http_client=httpx.Client(verify=False),
+)
 
 # --------------------------------------------
 # 💬 STEP 3 — Send a prompt
@@ -23,7 +29,7 @@ client = Groq(api_key=api_key)
 prompt = input("Enter your prompt: ")
 
 response = client.chat.completions.create(
-    model="llama-3.3-70b-versatile",
+    model="openai/gpt-oss-20b",
     messages=[
         {"role": "system", "content": "You are a helpful teaching assistant."},
         {"role": "user", "content": prompt}

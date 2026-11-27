@@ -7,7 +7,7 @@ This hands-on exercise shows how to safely call a Large Language Model (LLM) usi
 ## 🧩 What You'll Learn
 - How to store API keys securely with a `.env` file
 - How to use `python-dotenv` to load environment variables
-- How to connect to **Llama 3-70B-8192** using Groq's fast API
+- How to connect to **openai/gpt-oss-20b** using Groq's fast API
 
 ---
 
@@ -86,10 +86,11 @@ AZURE_API_KEY=...
 
 Then use `os.getenv()` in your scripts.
 
-**Change the model:**
+**Change the model** (in `main.py`):
 
 ```python
-model="mixtral-8x7b"
+model="openai/gpt-oss-20b"   # default
+# Other options: "openai/gpt-oss-120b", "qwen/qwen3.8-27b", "allam-2-7b"
 ```
 
 ---
