@@ -104,4 +104,4 @@ model="openai/gpt-oss-20b"   # default
 ---
 
 **Made for:** "Understanding Large Language Models (LLMs)" Workshop  
-**Facilitators:** DeepFlow ESPRIT-Nour Jazi & Roua Khalfet
+**Facilitator:** DeepFlow ESPRIT-Hamza Zighni
